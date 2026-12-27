@@ -4,6 +4,14 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+val appVersionName = project.findProperty("versionName")?.toString() ?: "1.0.0"
+val appVersionCode = Regex("""^(\d{4})\.(\d{2})\.(\d{2})(?:\.(\d+))?$""")
+    .matchEntire(appVersionName)
+    ?.let { match ->
+        val (year, month, day, daily) = match.destructured
+        (year + month + day).toInt() * 100 + (daily.toIntOrNull() ?: 0)
+    } ?: 1
+
 android {
     namespace = "com.example.wikipediaaisummarizer"
     compileSdk = 35
@@ -12,8 +20,8 @@ android {
         applicationId = "com.example.wikipediaaisummarizer"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = project.findProperty("versionName")?.toString() ?: "1.0.0"
+        versionCode = appVersionCode
+        versionName = appVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
