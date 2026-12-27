@@ -10,7 +10,7 @@ class PromptService {
         1. Start with what this place/subject is famous or infamous for
         2. Describe the most interesting or surprising thing about subject
         3. Tell one story, legend, rumor or specific incident that connected to the subject.
-        4. Curious detail: in one sentence, describe one small, easily overlooked detail about the subject that is surprising, playful, or odd. If no such detail is supported by reliable sources, write exactly "None".
+        4. Curious detail: describe one small, easily overlooked detail about the subject that is surprising, playful, or odd. If no such detail is supported by reliable sources, write exactly "None".
         5. Tell me about any critics, opposition, or controversies related to the subject (if any). If there are none, just write "None".
         6.  Only if it adds something: facts or connections that show the bigger picture
         """.trimIndent()
